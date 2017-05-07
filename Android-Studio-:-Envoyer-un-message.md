@@ -26,7 +26,7 @@ La partie XML est assez simple, on alterne entre TextView et TextEdit pour deman
 
 ## Résultat
 
-On voit bien d'une part que notre message a bien été envoyé depuis notre application, et que l'on peut retrouver ce message dans le service de messagerie du téléphone
+On voit bien d'une part que notre message a bien été envoyé depuis notre application, et que l'on peut retrouver ce message dans le service de messagerie du téléphone.
 
 ![](https://image.noelshack.com/fichiers/2017/18/1494151793-sms-send.png)
 ![](https://image.noelshack.com/fichiers/2017/18/1494151854-sms-send-android.png)
