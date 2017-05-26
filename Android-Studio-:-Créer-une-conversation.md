@@ -151,13 +151,13 @@ _Cette méthode permet de retrouver facilement un nom de contact via son numéro
 
 Maintenant qu'on a tous les SMS rangés dans une ArrayList, on veut afficher le dernier message reçu pour chaque contact et rangé par date, du plus récent au plus ancien.
 
-public void AfficherDernierSms() {
+    public void AfficherDernierSms() {
 
-        //Clear la ListView dans laquelle sont stockés tous les sms afin de facilité le ré-affichage
         lastSms.clear();
         arrayAdapter.notifyDataSetChanged();
 
-        //Cette boucle permet de faire le lien entre chaque SMS et le contact correspondant
+        Log.e("debug","affichage dernier sms");
+
         for(int i=0; i<mesSms.size(); i++) {
             dernierSms = new SmsData(ContactData.getContactName(mesContacts, mesSms.get(i).getNumber()), mesSms.get(i).getNumber(), mesSms.get(i).getBody(), mesSms.get(i).getDate(), mesSms.get(i).getType());
             lastSms.add(dernierSms);
@@ -166,13 +166,32 @@ public void AfficherDernierSms() {
         ArrayList<String> usedContact = new ArrayList<String>();
         boolean userExiste;
 
-        //Ensuite, on trie les SMS par date
         Collections.sort(lastSms, new Comparator<SmsData>() {
             @Override
             public int compare(SmsData o1, SmsData o2) {
                 return o1.getDate().compareTo(o2.getDate());
             }
         });
+
+        for(int j = lastSms.size()-1 ; j>=0 ; j--) {
+            userExiste = false;
+            if(usedContact.size() == 0) {
+                arrayAdapter.add(lastSms.get(j));
+                usedContact.add(lastSms.get(j).getContact());
+            } else {
+                for(int k=0; k<usedContact.size(); k++) {
+                    if(lastSms.get(j).getContact() == usedContact.get(k)) {
+                        userExiste = true;
+                    }
+                }
+
+                if(!userExiste) {
+                    arrayAdapter.add(lastSms.get(j));
+                    usedContact.add(lastSms.get(j).getContact());
+                }
+            }
+        }
+    }
 
         //On affiche le premier SMS trouvé pour chaque contact (celui-ci étant le plus récent)
         //Sinon, on ne fait rien
